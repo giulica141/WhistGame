@@ -1,13 +1,7 @@
 from enum import IntEnum, Enum
 import random
 
-
 class Number(IntEnum):
-    TWO = 2
-    THREE = 3
-    FOUR = 4
-    FIVE = 5
-    SIX = 6
     SEVEN = 7
     EIGHT = 8
     NINE = 9
@@ -34,6 +28,13 @@ class Player:
         self.current_bid = -1 # the game has not started yet
         self.tricks_won = 0
 
+    def bid(self, number: int):
+        # Validate argument
+        if number < 0:
+            raise TypeError("The bid must be greater than 0.")
+        
+        self.current_bid = number
+
 
 class Card:
     # Constructor
@@ -57,16 +58,23 @@ class Deck:
     def shuffle(self):
         random.shuffle(self.cards)
 
-    def deal(self, players: list[Player], cards_count: int):
+    # Deals the cards to the players and returns the trump or None
+    def deal(self, players: list[Player], cards_count: int) -> Card | None:
         # Shuffle the deck
         self.shuffle()
 
         deck_copy = self.cards.copy()
         
         for p in players:
+            p.hand.clear()
             for i in range(cards_count):
                 p.hand.append(deck_copy.pop())
 
+        if cards_count == 8:
+            return None
+
+        trump = deck_copy.pop()
+        return trump
 
 class Hand:
     # Constructor
@@ -78,6 +86,12 @@ class Hand:
 
     def append(self, card: Card):
         self.active_cards.append(card)
+
+    def remove(self, card: Card):
+        self.active_cards.remove(card)
+
+    def clear(self):
+        self.active_cards.clear()
 
     def get_valid_cards(self, led_suit: Suit | None, trump_suit: Suit | None) -> list[Card]:
         # Rules: suit, trump, other
