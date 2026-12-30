@@ -22,7 +22,7 @@ class WonCardsRenderer:
             self.rotated_images[orientation] = pygame.transform.rotate(self.back_image, orientation)
         
     # This function will draw a collected card stack that will be oriented towards its owner
-    def draw(self, screen, won_count, center_x, center_y, orientation = 0):
+    def draw(self, screen, won_count, center_x, center_y, orientation = 0, bid = None):
         # Here, the selection of the image corresponding to the player's orientation takes place
         image = self.rotated_images[orientation]
         rect = image.get_rect(center = (center_x, center_y))
@@ -46,6 +46,12 @@ class WonCardsRenderer:
                 # Expanding the bounding to include a new card
                 stack_rect = stack_rect.union(card_rect)
         
+        if bid is None:
+            bid_text = "-"
+        else:
+            bid_text = str(bid)
+        # This will display the number of hands won and the bid
+        label = "Won: " + str(won_count) + " Bid: " + bid_text
         # This keeps the counter of won hands horizontal
-        draw_centered_text(screen, "Won: " + str(won_count), self.font, WHITE, stack_rect.centerx,
+        draw_centered_text(screen, label, self.font, WHITE, stack_rect.centerx,
                            stack_rect.bottom + WON_LABEL_MARGIN)
