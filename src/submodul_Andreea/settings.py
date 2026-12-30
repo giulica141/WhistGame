@@ -28,3 +28,18 @@ HAND_CURVATURE = 3 # This is the curvature of the fan
 HAND_BOTTOM_MARGIN = -10
 HAND_TOP_MARGIN = -10
 HAND_SIDE_MARGIN = -10
+
+# The central table card layout
+TABLE_CARDS_SCALE = 0.7
+PLAYED_CARD_HORIZONTAL = 120
+PLAYED_CARD_VERTICAL = 115
+
+# The trump card highlight
+TRUMP_BORDER_WIDTH = 2
+TRUMP_BORDER_PADDING = 4
+
+# The won cards stacks configuration
+WON_CARD_SCALE = 0.6
+WON_CARD_OFFSET = 3
+WON_MAX_VISIBLE_CARDS = 5
+WON_LABEL_MARGIN = 15
